@@ -21,4 +21,5 @@ class AppColors {
   static Color yellowStroke = HexColor.hexString('#F59E0B');
   static Color yellowFill = HexColor.hexString('#FFFBEB');
   static Color lightGreen = HexColor.hexString('#22C55E');
+  static Color grey1 = HexColor.hexString('#EEF4F1');
 }
