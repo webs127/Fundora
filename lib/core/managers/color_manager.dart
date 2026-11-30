@@ -16,4 +16,9 @@ class AppColors {
   static Color greenFill = HexColor.hexString('#DFF3E8');
   static Color primary = HexColor.hexString('#176B50');
   static Color background = HexColor.hexString('#E4EBE7');
+  static Color grey = HexColor.hexString('#89938D');
+  static Color stroke = HexColor.hexString('#E4EBE7');
+  static Color yellowStroke = HexColor.hexString('#F59E0B');
+  static Color yellowFill = HexColor.hexString('#FFFBEB');
+  static Color lightGreen = HexColor.hexString('#22C55E');
 }
