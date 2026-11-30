@@ -4,7 +4,7 @@ import 'package:fundora/core/managers/color_manager.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
-  final String icon;
+  final String? icon;
   final VoidCallback? onPressed;
   final Color? fillColor;
   final Color? color;
@@ -13,7 +13,7 @@ class CustomButton extends StatelessWidget {
   const CustomButton({
     super.key,
     required this.text,
-    required this.icon,
+    this.icon,
     this.onPressed,
     this.fillColor,
     this.color, this.paddingHorizontal,
@@ -36,7 +36,7 @@ class CustomButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,
           children: [
-            SvgPicture.asset(icon, color: color ?? AppColors.white),
+            icon == null ? SizedBox() : SvgPicture.asset(icon!, color: color ?? AppColors.white),
             Text(
               text,
               style: TextStyle(
