@@ -22,4 +22,21 @@ class AppColors {
   static Color yellowFill = HexColor.hexString('#FFFBEB');
   static Color lightGreen = HexColor.hexString('#22C55E');
   static Color grey1 = HexColor.hexString('#EEF4F1');
+  static Color background1 = HexColor.hexString('#EEF4F1');
+  static Color green2 = HexColor.hexString('#34D399');
+  static Color blue = HexColor.hexString('#60A5FA');
+  static Color purple = HexColor.hexString('#A78BFA');
+  static Color pink = HexColor.hexString('#FB7185');
+  static Color orange = HexColor.hexString('#F97316');
+  static Color green3 = HexColor.hexString('#14B8A6');
+  static List<Color> colors = [
+    primary,
+    green2,
+    yellowStroke,
+    blue,
+    purple,
+    pink,
+    orange,
+    green3
+  ]; 
 }

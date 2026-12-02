@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/core/managers/color_manager.dart';
-import 'package:fundora/feature/allocate/presentation/empty/empty_state.dart';
+import 'package:fundora/feature/widgets/empty/empty_state.dart';
 
 class AllocatePage extends StatelessWidget {
   const new({super.key});

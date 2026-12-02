@@ -7,7 +7,19 @@ import 'package:fundora/feature/widgets/custom_button.dart';
 import 'package:go_router/go_router.dart';
 
 class EmptyState extends StatelessWidget {
-  const new({super.key});
+  final String? icon;
+  final String? title;
+  final String? subtitle;
+  final String? buttonText;
+  final VoidCallback? onPressed;
+  const EmptyState({
+    super.key,
+    this.icon,
+    this.title,
+    this.subtitle,
+    this.buttonText,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,11 +29,11 @@ class EmptyState extends StatelessWidget {
           CircleAvatar(
             backgroundColor: AppColors.greenFill,
             radius: 44,
-            child: SvgPicture.asset(ImageManager.income),
+            child: SvgPicture.asset(icon ?? ImageManager.income),
           ),
           SizedBox(height: 16),
           Text(
-            "No categories configured",
+            title ?? "No categories configured",
             style: TextStyle(
               fontSize: 15,
               height: 1.4,
@@ -31,16 +43,18 @@ class EmptyState extends StatelessWidget {
           ),
           SizedBox(height: 4),
           Text(
-            "You need to create categories first. Go to My Categories to set up where your income will go.",
+            subtitle ?? "You need to create categories first. Go to My Categories to set up where your income will go.",
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, height: 1.43, color: AppColors.grey),
           ),
           SizedBox(height: 28),
           CustomButton(
-            text: "Go to Categories",
-            onPressed: () {
-              context.go(RouteConstants.categories);
-            },
+            text: buttonText ?? "Go to Categories",
+            onPressed:
+                onPressed ??
+                () {
+                  context.go(RouteConstants.categories);
+                },
           ),
         ],
       ),
