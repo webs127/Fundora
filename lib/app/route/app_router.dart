@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/app/route/route_constants.dart';
 import 'package:fundora/feature/allocate/presentation/allocate.dart';
+import 'package:fundora/feature/categories/presentation/add_category.dart';
 import 'package:fundora/feature/categories/presentation/categories.dart';
 import 'package:fundora/feature/history/presentation/history.dart';
 import 'package:fundora/feature/home/presentation/home.dart';
@@ -40,6 +41,13 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouteConstants.categories,
+                routes: [
+                  GoRoute(
+                    name: '/categories/add-category',
+                    path: RouteConstants.addCategory,
+                    builder: (context, state) => AddCategoryPage(),
+                  ),
+                ],
                 builder: (context, state) => CategoriesPage(),
               ),
             ],
