@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fundora/core/managers/color_manager.dart';
-import 'package:fundora/core/managers/image_manager.dart';
+import 'package:fundora/feature/categories/domain/entities/category.dart';
+import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
+import 'package:provider/provider.dart';
 
 class Categories extends StatelessWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final categories = context.watch<CategoryProvider>().categories;
     return Column(
       spacing: 12,
       children: [
@@ -35,8 +38,8 @@ class Categories extends StatelessWidget {
         ),
         Column(
           children: List.generate(
-            5,
-            (i) => CategoriesTile(),
+            categories.length,
+            (i) => CategoriesTile(category: categories[i]),
           ),
         ),
       ],
@@ -45,9 +48,9 @@ class Categories extends StatelessWidget {
 }
 
 class CategoriesTile extends StatelessWidget {
-  const new({
-    super.key,
-  });
+  final Category category;
+
+  const CategoriesTile({super.key, required this.category});
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +61,7 @@ class CategoriesTile extends StatelessWidget {
         borderSide: BorderSide(color: AppColors.stroke),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 12,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -71,29 +71,21 @@ class CategoriesTile extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.all(9),
                   decoration: BoxDecoration(
-                    color: AppColors.greenFill,
+                    color: category.color,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: SvgPicture.asset(ImageManager.circle),
+                  child: SvgPicture.asset(category.icon),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Transportation",
+                      category.name,
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.43,
                         color: AppColors.black,
                         fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text(
-                      "₦19,550",
-                      style: TextStyle(
-                        fontSize: 11,
-                        height: 1.33,
-                        color: AppColors.primary,
                       ),
                     ),
                   ],
@@ -105,13 +97,10 @@ class CategoriesTile extends StatelessWidget {
                 color: AppColors.grey1,
                 borderRadius: BorderRadius.circular(16),
               ),
-              padding: EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: RichText(
                 text: TextSpan(
-                  text: "20",
+                  text: category.percentage.round().toString(),
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.43,

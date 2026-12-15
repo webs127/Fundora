@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/core/managers/color_manager.dart';
+import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
+import 'package:provider/provider.dart';
 
 class TotalAllocated extends StatelessWidget {
-  const new({
-    super.key,
-  });
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,7 @@ class TotalAllocated extends StatelessWidget {
             spacing: 8,
             children: [
               Text(
-                "85%",
+                "${context.watch<CategoryProvider>().formatPercent(context.watch<CategoryProvider>().totalAllocated)}%",
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.43,
@@ -39,7 +39,7 @@ class TotalAllocated extends StatelessWidget {
                 ),
               ),
               Text(
-                "₦65,450",
+                "₦${context.watch<CategoryProvider>().allocatedAmount}",
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.43,

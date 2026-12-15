@@ -19,6 +19,7 @@ class CategoryNameTextFormField extends StatelessWidget {
         TextFormField(
           controller: controller,
           validator: validator,
+          keyboardType: TextInputType.text,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           decoration: InputDecoration(
             fillColor: AppColors.white,

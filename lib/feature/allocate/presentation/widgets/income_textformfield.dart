@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/core/managers/color_manager.dart';
+import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
+import 'package:provider/provider.dart';
 
 class IncomeTextFormField extends StatelessWidget {
   const new({super.key});
@@ -15,6 +17,9 @@ class IncomeTextFormField extends StatelessWidget {
           style: TextStyle(fontSize: 11, color: AppColors.grey),
         ),
         TextFormField(
+          controller: context.read<CategoryProvider>().incomeAmount,
+          onChanged: context.read<CategoryProvider>().onValueChanged,
+          keyboardType: TextInputType.numberWithOptions(),
           style: TextStyle(
             fontSize: 24,
             height: 1.33,

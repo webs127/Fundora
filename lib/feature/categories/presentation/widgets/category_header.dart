@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fundora/core/managers/color_manager.dart';
-import 'package:fundora/core/managers/image_manager.dart';
+import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
+import 'package:provider/provider.dart';
 class CategoryHeader extends StatelessWidget {
   const new({super.key});
 
@@ -25,7 +26,7 @@ class CategoryHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
               ),
               child: SvgPicture.asset(
-                ImageManager.icons[0],
+                context.read<CategoryProvider>().icon,
                 width: 22,
                 height: 22,
               ),
@@ -35,7 +36,7 @@ class CategoryHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Transportation",
+                  context.watch<CategoryProvider>().text,
                   style: TextStyle(
                     color: AppColors.black,
                     fontWeight: FontWeight.w800,
@@ -43,7 +44,7 @@ class CategoryHeader extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "25% · ₦19,250",
+                  "25% - ?19,250",
                   style: TextStyle(color: AppColors.grey, fontSize: 13),
                 ),
               ],

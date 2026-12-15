@@ -8,6 +8,7 @@ class CustomButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Color? fillColor;
   final Color? color;
+  final Color? borderColor;
   final double? paddingHorizontal;
 
   const CustomButton({
@@ -16,7 +17,7 @@ class CustomButton extends StatelessWidget {
     this.icon,
     this.onPressed,
     this.fillColor,
-    this.color, this.paddingHorizontal,
+    this.color, this.paddingHorizontal, this.borderColor,
   });
 
   @override
@@ -27,7 +28,7 @@ class CustomButton extends StatelessWidget {
         elevation: 0,
         shape: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide.none,
+          borderSide: borderColor == null ? BorderSide.none : BorderSide(color: borderColor!),
         ),
         padding: EdgeInsets.symmetric(vertical: 16),
         color: fillColor ?? AppColors.primary,

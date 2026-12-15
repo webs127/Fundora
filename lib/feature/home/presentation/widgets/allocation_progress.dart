@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/core/managers/color_manager.dart';
+import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
+import 'package:provider/provider.dart';
 
 class AllocationProgress extends StatelessWidget {
   const new({super.key});
@@ -30,7 +32,7 @@ class AllocationProgress extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  "85%",
+                  "${context.watch<CategoryProvider>().formatPercent(context.watch<CategoryProvider>().totalAllocated)}%",
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.43,
@@ -41,7 +43,7 @@ class AllocationProgress extends StatelessWidget {
               ],
             ),
             LinearProgressIndicator(
-              value: .7,
+              value: context.watch<CategoryProvider>().totalAllocated / 100,
               color: AppColors.yellowStroke,
               backgroundColor: AppColors.stroke,
               borderRadius: BorderRadius.circular(50),
@@ -63,7 +65,7 @@ class AllocationProgress extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "₦65,450",
+                      "₦${context.watch<CategoryProvider>().allocatedAmount}",
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.43,
@@ -86,7 +88,7 @@ class AllocationProgress extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "₦11,550",
+                      "₦${context.watch<CategoryProvider>().unAllocatedAmount}",
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.43,

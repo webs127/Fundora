@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fundora/core/managers/color_manager.dart';
 import 'package:fundora/core/managers/image_manager.dart';
+import 'package:provider/provider.dart';
+
+import '../provider/category_provider.dart';
 
 class ColorSelector extends StatelessWidget {
   const new({super.key});
@@ -19,7 +22,15 @@ class ColorSelector extends StatelessWidget {
         Wrap(
           spacing: 7,
           runSpacing: 8,
-          children: List.generate(8, (i) => ColorTile(index: i)),
+          children: List.generate(
+            8,
+            (i) => ColorTile(
+              index: i,
+              onTap: () {
+                context.read<CategoryProvider>().onColorChanged(i);
+              },
+            ),
+          ),
         ),
       ],
     );
@@ -44,7 +55,9 @@ class ColorTile extends StatelessWidget {
           color: AppColors.colors[index],
           borderRadius: BorderRadius.circular(24),
         ),
-        child: SvgPicture.asset(ImageManager.check),
+        child: context.read<CategoryProvider>().currentColor == index
+            ? SvgPicture.asset(ImageManager.check)
+            : null,
       ),
     );
   }
