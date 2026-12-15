@@ -29,6 +29,7 @@ class AppColors {
   static Color pink = HexColor.hexString('#FB7185');
   static Color orange = HexColor.hexString('#F97316');
   static Color green3 = HexColor.hexString('#14B8A6');
+  static Color red = HexColor.hexString('#EF4444');
   static List<Color> colors = [
     primary,
     green2,

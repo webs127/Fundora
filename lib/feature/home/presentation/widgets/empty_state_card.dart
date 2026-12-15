@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fundora/app/route/route_constants.dart';
 import 'package:fundora/core/managers/color_manager.dart';
 import 'package:fundora/core/managers/image_manager.dart';
 import 'package:fundora/feature/widgets/custom_button.dart';
+import 'package:go_router/go_router.dart';
 
 class EmptyStateCard extends StatelessWidget {
   const new({super.key});
@@ -69,14 +71,18 @@ class EmptyStateCard extends StatelessWidget {
                 CustomButton(
                   text: "Allocate My Income",
                   icon: ImageManager.allocate,
-                  onPressed: () {},
+                  onPressed: () {
+                    context.go(RouteConstants.allocate);
+                  },
                 ),
                 CustomButton(
                   text: "Set Up Categories First",
                   icon: ImageManager.categories,
                   fillColor: AppColors.greenFill,
                   color: AppColors.primary,
-                  onPressed: () {},
+                  onPressed: () {
+                    context.go(RouteConstants.categories);
+                  },
                 ),
               ],
             ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/core/managers/color_manager.dart';
+import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
 import 'package:fundora/feature/widgets/custom_tile.dart';
+import 'package:provider/provider.dart';
 
 class CategoryBreakdown extends StatelessWidget {
   const new({super.key});
@@ -20,7 +22,25 @@ class CategoryBreakdown extends StatelessWidget {
             fontWeight: FontWeight.w700,
           ),
         ),
-        Column(children: List.generate(1, (i) => CustomTileWidget())),
+        Consumer<CategoryProvider>(
+          builder: (context, state, _) {
+            final total = double.tryParse(state.amount ?? '') ?? 0;
+            return Column(
+              children: List.generate(
+                state.categoriesLength,
+                (i) {
+                  final equivalent = (state.categories[i].percentage / 100) * total;
+                  return CustomTileWidget(
+                    title: state.categories[i].name,
+                    icon: state.categories[i].icon,
+                    subTitle: "₦${state.formatAmount(equivalent)}",
+                    amount: "${state.categories[i].percentage.round()}%",
+                  );
+                },
+              ),
+            );
+          },
+        ),
       ],
     );
   }

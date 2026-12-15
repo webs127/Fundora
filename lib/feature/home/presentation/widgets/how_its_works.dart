@@ -64,6 +64,7 @@ class HowItWorksItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         borderSide: BorderSide(color: AppColors.stroke),
       ),
+      color: AppColors.white,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
