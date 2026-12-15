@@ -137,7 +137,7 @@ class CategoryDistribution extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              "${context.read<CategoryProvider>().categories[i].percentage}%",
+                              "${context.read<CategoryProvider>().categories[i].percentage.round()}%",
                               style: TextStyle(
                                 fontSize: 11,
                                 height: 1.63,
@@ -146,7 +146,7 @@ class CategoryDistribution extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              "₦${amountCalculated.toInt()}",
+                              "₦${amountCalculated.round()}",
                               style: TextStyle(
                                 fontSize: 11,
                                 height: 1.63,
