@@ -32,6 +32,7 @@ class CategoryProvider with ChangeNotifier {
   double totalAllocated = 0;
   Timer? _debounce;
   String? amount;
+  bool get isFullyAllocated => totalAllocated == 100;
 
   String formatAmount(num value) => value.round().toString();
   String formatPercent(num value) => value.round().toString();
@@ -158,7 +159,6 @@ class CategoryProvider with ChangeNotifier {
   void dispose() {
     name.dispose();
     percentage.dispose();
-   // incomeAmount.dispose();
     _debounce?.cancel();
     super.dispose();
   }

@@ -20,6 +20,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
       backgroundColor: AppColors.background1,
       body: navigationShell,
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: AppColors.white,
         currentIndex: navigationShell.currentIndex,
         selectedFontSize: 11,
         unselectedFontSize: 11,
@@ -31,13 +32,13 @@ class ScaffoldWithNavBar extends StatelessWidget {
         items: _navItems
             .map(
               (e) => BottomNavigationBarItem(
-                icon: Container(
+                activeIcon: Container(
                   decoration: BoxDecoration(
                     color: AppColors.greenFill,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                  margin: EdgeInsets.only(bottom: 4),
+                  //margin: EdgeInsets.only(bottom: 4),
                   child: SvgPicture.asset(
                     e.icon,
                     colorFilter: ColorFilter.mode(
@@ -46,7 +47,7 @@ class ScaffoldWithNavBar extends StatelessWidget {
                     ),
                   ),
                 ),
-                activeIcon: SvgPicture.asset(
+                icon: SvgPicture.asset(
                   e.icon,
                   colorFilter: ColorFilter.mode(
                     AppColors.black,

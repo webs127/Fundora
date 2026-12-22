@@ -45,35 +45,52 @@ class _AddCategoryPageState extends State<AddCategoryPage> {
                     ActiveCard(),
                     CustomButton(
                       text: "Save Category",
-                      onPressed: () async {
-                        await state.saveCategory();
-                        if (!context.mounted) return;
-                        if (state.errorMessage != null) {
-                          final snackBar = SnackBar(
-                            backgroundColor: AppColors.primary,
-                            content: Text(
-                              state.errorMessage!,
-                              style: TextStyle(
-                                color: AppColors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          );
-                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                        } else {
-                          final snackBar = SnackBar(
-                            backgroundColor: AppColors.primary,
-                            content: Text(
-                              "${state.text} has been added succesfully.",
-                              style: TextStyle(
-                                color: AppColors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          );
-                          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                        }
-                      },
+                      onPressed: state.isFullyAllocated
+                          ? () {
+                              final snackBar = SnackBar(
+                                backgroundColor: AppColors.primary,
+                                content: Text(
+                                  "You've exhausted your allocation. Max is 100",
+                                  style: TextStyle(
+                                    color: AppColors.white,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              );
+                              ScaffoldMessenger.of(context)
+                                  .showSnackBar(snackBar);
+                            }
+                          : () async {
+                              await state.saveCategory();
+                              if (!context.mounted) return;
+                              if (state.errorMessage != null) {
+                                final snackBar = SnackBar(
+                                  backgroundColor: AppColors.primary,
+                                  content: Text(
+                                    state.errorMessage!,
+                                    style: TextStyle(
+                                      color: AppColors.white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                );
+                                ScaffoldMessenger.of(context)
+                                    .showSnackBar(snackBar);
+                              } else {
+                                final snackBar = SnackBar(
+                                  backgroundColor: AppColors.primary,
+                                  content: Text(
+                                    "${state.text} has been added succesfully.",
+                                    style: TextStyle(
+                                      color: AppColors.white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                );
+                                ScaffoldMessenger.of(context)
+                                    .showSnackBar(snackBar);
+                              }
+                            },
                       paddingHorizontal: 0,
                       icon: ImageManager.save,
                     ),

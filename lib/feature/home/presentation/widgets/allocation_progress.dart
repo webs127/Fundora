@@ -36,7 +36,7 @@ class AllocationProgress extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.43,
-                    color: AppColors.yellowStroke,
+                    color: context.watch<CategoryProvider>().isFullyAllocated ? AppColors.primary : AppColors.yellowStroke,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -44,7 +44,7 @@ class AllocationProgress extends StatelessWidget {
             ),
             LinearProgressIndicator(
               value: context.watch<CategoryProvider>().totalAllocated / 100,
-              color: AppColors.yellowStroke,
+              color: context.watch<CategoryProvider>().isFullyAllocated ? AppColors.primary : AppColors.yellowStroke,
               backgroundColor: AppColors.stroke,
               borderRadius: BorderRadius.circular(50),
               minHeight: 8,
