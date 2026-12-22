@@ -27,6 +27,14 @@ class TotalAllocationWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+                  "Total allocation",
+                  style: TextStyle(
+                    fontSize: 12,
+                    color:AppColors.grey,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+                Text(
                   "${context.watch<CategoryProvider>().formatPercent(context.watch<CategoryProvider>().totalAllocated)}%",
                   style: TextStyle(
                     fontSize: 20,

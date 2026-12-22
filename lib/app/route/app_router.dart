@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/app/route/route_constants.dart';
 import 'package:fundora/feature/allocate/presentation/allocate.dart';
+import 'package:fundora/feature/auth/presentation/login_page.dart';
+import 'package:fundora/feature/auth/presentation/register_page.dart';
+import 'package:fundora/feature/auth/presentation/splash_page.dart';
 import 'package:fundora/feature/categories/presentation/add_category.dart';
 import 'package:fundora/feature/categories/presentation/categories.dart';
 import 'package:fundora/feature/history/presentation/history.dart';
@@ -15,8 +18,20 @@ class AppRouter {
 
   static final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: RouteConstants.home,
+    initialLocation: RouteConstants.splash,
     routes: [
+      GoRoute(
+        path: RouteConstants.splash,
+        builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: RouteConstants.login,
+        builder: (context, state) => const LoginPage(),
+      ),
+      GoRoute(
+        path: RouteConstants.register,
+        builder: (context, state) => const RegisterPage(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             ScaffoldWithNavBar(navigationShell: navigationShell),

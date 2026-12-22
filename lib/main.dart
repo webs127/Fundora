@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fundora/app/route/app_router.dart';
 import 'package:fundora/core/DI/injection.dart';
+import 'package:fundora/feature/auth/presentation/provider/auth_provider.dart';
 import 'package:fundora/feature/categories/presentation/provider/category_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -19,8 +20,11 @@ class MyApp extends StatelessWidget {
           create: (_) => CategoryProvider(
             createCategory: createCategory,
             getCategories: getCategories,
-            deleteCategory: deleteCategory
+            deleteCategory: deleteCategory,
           ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(login: login, register: register),
         ),
       ],
       child: MaterialApp.router(
